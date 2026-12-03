@@ -8,7 +8,7 @@ function projectVideoWorks(p) {
   return '<section class="project-video-works" aria-label="프로젝트 영상">'+videos.map(v=>`<article class="project-video-work ${v.format==='short'?'project-video-short':''}"><h2>${e(v.title)}</h2><div class="motion-player ${v.format==='short'?'personal-short-player':''}"><iframe src="https://www.youtube-nocookie.com/embed/${e(v.id)}" title="${e(v.title)} 영상 재생" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="motion-player-footer"><span>영상이 재생되지 않으면 YouTube에서 확인해 주세요.</span><a class="text-link" href="${e(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></div></article>`).join('')+'</section>';
 }
 function careerEvolution() {
-  return `<section class="career-evolution" aria-label="경력의 확장"><div><p class="eyebrow">VIDEO AT THE CORE</p><h2>제작에서 디렉팅, 그리고 새로운 제작 환경까지.</h2><p>${e(profile.careerSummary)}</p></div><ol>${profile.evolution.map((step,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${e(step)}</li>`).join('')}</ol></section>`;
+  return `<section class="career-evolution" aria-label="경력의 확장"><div><p class="eyebrow">EDUCATION & ORGANIZATION</p><h2>교육기획에서 인력관리, 조직운영까지.</h2><p>${e(profile.careerSummary)}</p></div><ol>${profile.evolution.map((step,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${e(step)}</li>`).join('')}</ol></section>`;
 }
 function valueCards() {
   return `<div class="value-grid">${profile.values.map(value=>`<article><p class="eyebrow">${e(value.tag)}</p><h3>${e(value.title)}</h3><p>${e(value.body)}</p></article>`).join('')}</div>`;
